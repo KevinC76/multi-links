@@ -2,6 +2,7 @@
 # Originals stay on this Mac; the page uses the copies in images/
 source/
 # Personal details: this repository is public
-cv/*.pdf
+cv/*
+!cv/kevin-chiputra-cv.pdf
 # Design-check output
 .hallmark/
