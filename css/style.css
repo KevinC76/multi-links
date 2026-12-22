@@ -1,0 +1,172 @@
+/* Hallmark · shape: One Sky · genre: playful · theme: custom · job: join · idea: "Kevin is mid-selfie in the sky, and the page lets you press the shutter" · vibe: "bright, open, warm, a bit handmade"
+ * paper: oklch(56% 0.16 252) · accent: oklch(40% 0.13 256) · display: Rethink Sans · body: Rethink Sans · outlier: Gochi Hand, the three phrases only · hero: the whole page is one screen, a cutout portrait with notes around it · nav: none, the link tiles are the navigation · footer: none · imagery: photographs 2 (Kevin's own mirror selfie, Kevin's chosen sky) · signature: tap him and his phone takes a picture, which falls out as a polaroid you can drag
+ * axes: mid/grotesk-sans/cool · posture: drenched, the sky is the surface · copy: verbatim · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: R, dropped a cloud drift animation and tile captions beyond one fact each */
+/* Hallmark · waive 39b · two lines of handwriting, plus an 8px hit area · the tappable phrases are Kevin's own words set as notes in the sky, not form buttons */
+/* Hallmark · dismissed 77 · a links page is one screen by design: Kevin's sketch is a portrait and link tiles, with nothing to scroll to */
+@import url("./tokens.css");
+@import url("./base.css");
+
+.sky { position: fixed; inset: 0; z-index: -1; }
+.sky img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+
+/* Phone first: name, portrait, then one full-width row per link. */
+/* A deeper blue behind the white words; it fades out before the clouds. */
+.sky::after { content: ""; position: absolute; inset: 0; background: var(--sky-depth); }
+
+.page {
+  --tile-h: clamp(3rem, 7.2svh, 4rem);
+  --row-gap: var(--space-xs);
+  display: grid;
+  grid-template-rows: minmax(20.5rem, 1fr) auto;
+  width: min(100%, 32rem);
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md) max(var(--space-md), env(safe-area-inset-bottom));
+}
+
+/* The stage measures itself; the portrait takes what the screen can give. */
+.stage { position: relative; container-type: size; }
+.figure {
+  --w: min(72cqw, (100cqh - var(--headroom)) * 0.75);
+  --name: clamp(2.125rem, 11.5cqw, 4rem);
+  --headroom: calc(var(--name) + 4.5rem);
+  --tuck: calc(var(--w) * 0.12);
+  --air: calc(100cqh - var(--w) * 1.3232); /* everything above his hair */
+  --sky: calc(var(--air) - var(--name) * 1.15); /* the same, less his name: the phrases share it */
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  bottom: calc(var(--tuck) * -1);
+  width: var(--w);
+  aspect-ratio: 880 / 1270;
+}
+.name { position: absolute; left: calc(50% - 50cqw); top: calc(var(--air) * -1); width: 100cqw; display: flex; justify-content: center; gap: 0.24em; font-size: var(--name); font-weight: 700; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; color: var(--color-accent-ink); }
+.portrait { position: relative; width: 100%; height: 100%; mask-image: linear-gradient(to top, transparent 0, var(--color-ink) var(--tuck)); }
+
+/* Tapping him takes a photo. The button covers his head, phone and chest. */
+.shutter { position: absolute; inset: 0 8% 12% 12%; padding: 0; border: 0; border-radius: var(--radius-card); background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+.note {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-outlier);
+  font-size: var(--note);
+  line-height: 0.95;
+  text-align: left;
+  color: var(--color-accent-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.note::after { content: ""; position: absolute; inset: calc(var(--space-xs) * -1); }
+.note span { display: block; white-space: nowrap; }
+.note:active, .shutter:active + .hint { transform: translateY(1px); }
+.figure { --note: clamp(1.25rem, calc(var(--w) * 0.08), 2rem); }
+.emo { display: inline-block; font-family: var(--font-emoji); font-size: 0.95em; font-style: normal; line-height: 1; }
+.arrow { position: absolute; overflow: visible; fill: none; stroke: var(--color-accent-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+
+/* Two phrases share the sky above him; the third sits lower, beside the phone in his hand,
+   so it can never run into the one above. It also stays inside the right edge. */
+.note-dream { left: -14%; top: calc(var(--sky) * -0.9); }
+.arrow-dream { left: 7%; top: calc(var(--sky) * -0.9 + var(--note) * 2.15); width: calc(var(--note) * 1.25); }
+.note-work { left: 78%; top: calc(var(--sky) * -0.96); }
+.arrow-work { left: calc(76% - var(--note) * 1.5); top: calc(var(--sky) * -0.96 + var(--note) * 0.9); width: calc(var(--note) * 1.3); }
+.note-research { left: min(82%, calc(50% + 50cqw - var(--note) * 5.3)); top: 9%; font-size: calc(var(--note) * 0.95); }
+.arrow-research { left: 74%; top: calc(9% - var(--note) * 1.25); width: calc(var(--note) * 1.4); }
+.hint { right: 74%; top: 16%; }
+.arrow-hint { left: 7%; top: calc(16% + var(--note) * 1.4); width: calc(var(--note) * 1.4); }
+
+nav { container-type: inline-size; }
+.tiles { position: relative; z-index: var(--z-raised); display: grid; gap: var(--row-gap); margin: 0; padding: 0; list-style: none; }
+.tile {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-sm);
+  height: var(--tile-h);
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-card);
+  background: var(--glass-tint);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  box-shadow: var(--glass-shadow);
+  color: var(--color-accent-ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the lit rim: brightest where the light enters, top left, and again where it leaves */
+.tile::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: var(--glass-rim); background: var(--glass-edge); mask: linear-gradient(var(--color-ink) 0 0) content-box exclude, linear-gradient(var(--color-ink) 0 0); pointer-events: none; }
+.tile::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glass-lift); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); pointer-events: none; }
+.tile svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.tile strong { font-size: var(--text-lg); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; }
+.tile small { font-size: var(--text-sm); line-height: 1.35; white-space: nowrap; }
+@media (hover: hover) { .tile[href]:hover::after { opacity: 1; } }
+.tile[href]:active { transform: translateY(1px); }
+.tile:focus-visible, .note:focus-visible, .shutter:focus-visible { outline: 3px solid var(--color-focus); }
+.tile:focus-visible { outline-offset: -6px; }
+.note:focus-visible { outline-offset: 6px; border-radius: var(--space-2xs); }
+.tile[aria-disabled="true"] { cursor: not-allowed; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .tile { background: var(--glass-solid); } }
+@media (prefers-reduced-transparency: reduce) { .tile { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* The smallest phones: tighten the rows so the longest address still fits. */
+@media (max-width: 22rem) {
+  .tile { column-gap: var(--space-xs); padding-inline: var(--space-sm); }
+  .tile strong { font-size: 1.0625rem; }
+  .tile small { font-size: var(--text-xs); }
+}
+
+/* Tablets and phones on their side: two by two. */
+@media (min-width: 40rem) {
+  .page { --tile-h: 4.25rem; --row-gap: var(--space-sm); width: min(100%, 44rem); grid-template-rows: minmax(26rem, 1fr) auto; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* Desktop: his name spans the sky behind him and the links run the full width. */
+@media (min-width: 64rem) {
+  .page { --tile-h: clamp(4.5rem, 11svh, 6.5rem); --row-gap: var(--space-sm); width: min(100%, 92rem); padding-inline: clamp(var(--space-lg), 8vw - 3.6rem, var(--space-2xl)); padding-bottom: var(--space-lg); }
+  .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tiles li:last-child:nth-child(odd) { grid-column: auto; }
+  .tile { grid-template-columns: auto minmax(0, 1fr); align-content: center; column-gap: var(--space-sm); padding-inline: clamp(var(--space-sm), 1.4cqw, var(--space-md)); }
+  .tile svg { grid-row: 1 / 3; width: clamp(1.375rem, 2.3cqw, 1.75rem); height: auto; }
+  .tile strong { font-size: clamp(1rem, 1.45cqw + 0.1rem, 1.375rem); }
+  .tile small { grid-column: 2; font-size: clamp(var(--text-xs), 1.2cqw, var(--text-sm)); }
+  .figure { --headroom: 9rem; --w: min(38cqw, 47svh, (100cqh - var(--headroom)) * 0.75); --name: min(11cqw, 10rem, var(--w) * 0.38); --note: clamp(1.625rem, 2.7cqw, 2.5rem); --sky: var(--air); }
+  /* Two halves that meet behind his head: one stops at his hair, the other starts at his hand. */
+  .name { top: 3%; display: grid; grid-template-columns: calc(50cqw - var(--w) * 0.21) minmax(0, 1fr); gap: calc(var(--w) * 0.485); letter-spacing: -0.045em; }
+  .name span:first-child { text-align: right; }
+  .note-dream { left: auto; right: 92%; top: calc(var(--sky) * -0.86); }
+  .arrow-dream { left: 11%; top: calc(var(--sky) * -0.62); width: 13%; }
+  .note-work { left: 98%; top: calc(var(--sky) * -0.92); }
+  .arrow-work { left: 79%; top: calc(var(--sky) * -0.62); width: 14%; }
+  .note-research { left: 110%; top: 41%; font-size: var(--note); }
+  .arrow-research { left: 94%; top: 36%; width: 14%; }
+  .hint { left: auto; right: 109%; top: 41%; }
+  .arrow-hint { left: -7%; top: 46%; width: 14%; }
+}
+
+/* Play: a flash, prints that fall out of the phone, and emoji thrown from the words. */
+.flash { position: fixed; inset: 0; z-index: var(--z-toast); background: var(--color-accent-ink); opacity: 0; pointer-events: none; }
+.spark { position: fixed; left: 0; top: 0; z-index: var(--z-toast); font-family: var(--font-emoji); font-size: 1.75rem; line-height: 1; pointer-events: none; }
+.print { position: fixed; left: 0; top: 0; z-index: var(--z-modal); width: var(--print-w); padding: var(--space-xs) var(--space-xs) 0; border-radius: var(--space-2xs); background: var(--color-print); box-shadow: var(--print-shadow); color: var(--color-ink); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.print:active { cursor: grabbing; }
+.print-photo { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--color-paper); }
+.print-photo img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.print-photo::after { content: ""; position: absolute; inset: 0; background: var(--color-print); opacity: 0; animation: develop 1400ms var(--ease-in-out) backwards; }
+@keyframes develop { from { opacity: 1; } to { opacity: 0; } }
+.print p { padding: var(--space-xs) 0 var(--space-sm); font-family: var(--font-outlier); font-size: calc(var(--print-w) * 0.115); line-height: 1; text-align: center; white-space: nowrap; }
+
+/* One settle on arrival, then the camera waves three times and stops. */
+@media (prefers-reduced-motion: no-preference) {
+  .figure { animation: settle 640ms var(--ease-out) both; }
+  .hint .emo { animation: wave 900ms var(--ease-in-out) 1200ms 3; }
+  .note .emo { transition: rotate var(--dur-short) var(--ease-out); }
+  @media (hover: hover) { .note:hover .emo { rotate: -14deg; } }
+  @keyframes settle { from { transform: translateY(14px); } to { transform: none; } }
+  @keyframes wave { 30% { transform: rotate(-16deg); } 70% { transform: rotate(14deg); } }
+}

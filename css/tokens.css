@@ -1,0 +1,32 @@
+@font-face { font-family: "Rethink Sans"; src: url("../fonts/rethink-sans.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Gochi Hand"; src: url("../fonts/gochi-hand.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* sky */
+  --color-paper: oklch(56% 0.16 252); --color-paper-2: oklch(64% 0.15 245); --color-paper-3: oklch(72% 0.13 240);
+  --color-ink: oklch(21% 0.08 260); --color-ink-2: oklch(33% 0.09 258); --color-muted: oklch(42% 0.08 256);
+  --color-rule: oklch(86% 0.05 240);
+  --color-accent: oklch(40% 0.13 256); --color-accent-ink: oklch(98.5% 0.006 240); --color-focus: oklch(98.5% 0.006 240);
+  --sky-depth: linear-gradient(to bottom, oklch(40% 0.16 258 / 0.1), oklch(40% 0.16 258 / 0.42) 56%, oklch(40% 0.16 258 / 0) 80%);
+  /* glass: clear at the top, denser behind the words; alpha only ever sits on top of the sky */
+  --glass-tint: linear-gradient(175deg, oklch(48% 0.14 252 / 0.36), oklch(37% 0.13 256 / 0.76) 34%); --glass-solid: oklch(40% 0.13 256);
+  --glass-edge: linear-gradient(135deg, oklch(98% 0.02 235 / 0.85), oklch(98% 0.02 235 / 0.14) 45%, oklch(98% 0.02 235 / 0.5)); --glass-rim: 1.25px;
+  --glass-lift: oklch(34% 0.13 257 / 0.32); --glass-shadow: 0 10px 24px oklch(30% 0.09 258 / 0.2);
+  --glass-filter: blur(11px) saturate(170%) brightness(0.84);
+  --color-print: oklch(97.5% 0.006 90); --print-shadow: 0 14px 30px oklch(25% 0.08 260 / 0.35); --print-w: min(56vw, 30svh, 15rem);
+  --font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  --font-display: "Rethink Sans", ui-sans-serif, system-ui, sans-serif; --font-body: "Rethink Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Gochi Hand", "Comic Neue", cursive;
+  --radius-card: 22px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.02em;
+}
+
+/* Wide screens: prints sit in the sky beside him rather than in front of him. */
+@media (min-width: 75rem) { :root { --print-w: clamp(8rem, min(12vw, 20svh), 17rem); } }
